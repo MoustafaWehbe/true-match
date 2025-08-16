@@ -323,10 +323,11 @@ class RoomHandler {
 
         const socketsCount = roomClients ? roomClients.size : 0;
 
-        const roundNumber =
-          existingRoomState.currentRound === 3 && socketsCount <= 2
-            ? existingRoomState.rounds?.length! - 1
-            : existingRoomState.currentRound! + 1;
+        // const roundNumber =
+        //   existingRoomState.currentRound === 3 && socketsCount <= 2
+        //     ? existingRoomState.rounds?.length! - 1
+        //     : existingRoomState.currentRound! + 1;
+        const roundNumber = existingRoomState.currentRound! + 1;
         const finalRoomState: RoomState = {
           ...existingRoomState,
           isRoundPaused: false,

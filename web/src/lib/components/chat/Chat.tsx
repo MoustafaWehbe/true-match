@@ -153,6 +153,23 @@ function Chat() {
     }
   }, [searchParams, matches, me, dispatch]);
 
+  useEffect(() => {
+    setTimeout(() => {
+      const match = matches?.find((m) => m.id === activeMatchId);
+      if (match) {
+        const otheruser =
+          match.user1?.id === me?.id ? match.user2 : match.user1;
+        dispatch(
+          updateMessages({
+            content: "I enjoyed getting to know you in the live 😊",
+            receiverId: me?.id!,
+            senderId: otheruser?.id!,
+          })
+        );
+      }
+    }, 8000);
+  }, [activeMatchId, dispatch, input, matches, me?.id]);
+
   const onMatchClick = (matchId: string) => {
     if (activeMatchId === matchId) {
       const updatedSearchParams = new URLSearchParams(searchParams.toString());
@@ -262,7 +279,7 @@ function Chat() {
               >
                 <Avatar
                   src={constructMediaUrl(
-                    user?.media?.length ? user?.media[0].url : ""
+                    user?.media?.length ? user?.media[1].url : ""
                   )}
                   name={`${user.firstName} ${user.lastName}`}
                   mb={2}
@@ -339,7 +356,7 @@ function Chat() {
           {matchedUser && (
             <Avatar
               src={constructMediaUrl(
-                matchedUser.media?.length ? matchedUser.media[0].url : ""
+                matchedUser.media?.length ? matchedUser.media[1].url : ""
               )}
               name={`${matchedUser.firstName} ${matchedUser.lastName}`}
               mb={2}

@@ -11,6 +11,7 @@ import { RoomState, UserDto } from "@truematch/shared/src/types/openApiGen";
 import Display from "./displays/Display";
 
 import { CHAT_MATCH_ID_QUERY_PARAM } from "~/lib/consts";
+import { peerConfiguration } from "~/lib/consts/webrtc";
 import {
   getRoomById,
   updateActiveRoomStatePartially,
@@ -42,6 +43,84 @@ const Room = ({ roomId }: { roomId: string }) => {
   useEffect(() => {
     dispatch(getRoomById(roomId));
   }, [dispatch, roomId]);
+
+  useEffect(() => {
+    const generateRandomPeers = async () => {
+      const randomPeers: PeerItem[] = [
+        {
+          peer: new RTCPeerConnection(peerConfiguration),
+          peerID: `peer${Math.floor(Math.random() * 100)}`,
+          user: {
+            id: `user${Math.floor(Math.random() * 100)}`,
+            firstName: "Jane",
+            lastName: "Doe",
+            media: [
+              {
+                id: "1",
+                url: "https://images.pexels.com/photos/15829552/pexels-photo-15829552/free-photo-of-redhead-girl-standing-on-bus-stop.jpeg?",
+              },
+            ],
+            userProfile: { birthDate: new Date("1999-01-01") },
+          },
+        },
+        {
+          peer: new RTCPeerConnection(peerConfiguration),
+          peerID: `peer${Math.floor(Math.random() * 100)}`,
+          user: {
+            id: `user${Math.floor(Math.random() * 100)}`,
+            firstName: "Everlee",
+            lastName: "Roy",
+            media: [
+              {
+                id: "2",
+                url: "https://images.pexels.com/photos/30146863/pexels-photo-30146863/free-photo-of-elegant-woman-in-burgundy-dress-outdoors.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
+              },
+            ],
+            userProfile: { birthDate: new Date("1994-01-01") },
+          },
+        },
+        {
+          peer: new RTCPeerConnection(peerConfiguration),
+          peerID: `peer${Math.floor(Math.random() * 100)}`,
+          user: {
+            id: `user${Math.floor(Math.random() * 100)}`,
+            firstName: "Katharina",
+            lastName: "Daniels",
+            media: [
+              {
+                id: "3",
+                url: "https://images.pexels.com/photos/1259235/pexels-photo-1259235.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
+              },
+            ],
+            userProfile: { birthDate: new Date("1996-01-01") },
+          },
+        },
+        {
+          peer: new RTCPeerConnection(peerConfiguration),
+          peerID: `peer${Math.floor(Math.random() * 100)}`,
+          user: {
+            id: `user${Math.floor(Math.random() * 100)}`,
+            firstName: "Maya",
+            lastName: "Barry",
+            media: [
+              {
+                id: "5",
+                url: "https://images.pexels.com/photos/30186709/pexels-photo-30186709/free-photo-of-stylish-woman-posing-in-front-of-ornate-wooden-door.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2",
+              },
+            ],
+            userProfile: { birthDate: new Date("1990-01-01") },
+          },
+        },
+      ];
+      for (const peer of randomPeers) {
+        await new Promise((resolve) =>
+          setTimeout(resolve, Math.floor(Math.random() * 4000))
+        );
+        setPeers((p) => [...p, peer]);
+      }
+    };
+    generateRandomPeers();
+  }, []);
 
   const onRoundsStarted = useCallback(
     (payload: socketEventTypes.RoundsStartedPayload) => {
@@ -229,6 +308,9 @@ const Room = ({ roomId }: { roomId: string }) => {
         localAudioRef={localAudioRef}
         localVideoRef={localVideoRef}
         peers={peers}
+        onRemove={(userId: string) => {
+          setPeers((p) => p.filter((peer) => peer.user.id !== userId));
+        }}
       />
     </Box>
   );

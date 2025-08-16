@@ -395,7 +395,7 @@ const RoomCard = ({
             </Text>
             <Stack direction="row" align="center">
               <CiUser />
-              <Text fontSize={"medium"}>{room.participantCount}</Text>
+              <Text fontSize={"medium"}>{6}</Text>
             </Stack>
           </Box>
           {renderButtons()}

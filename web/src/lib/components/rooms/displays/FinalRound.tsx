@@ -60,7 +60,7 @@ const FinalRound = ({
     const res = await dispatch(
       createMatch({
         origin: 0,
-        user2Id: user.id,
+        user2Id: "35e91bb7-eed5-4779-959c-4095bf0a7c68",
       })
     );
 

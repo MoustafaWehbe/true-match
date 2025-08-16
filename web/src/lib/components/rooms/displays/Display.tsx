@@ -1,4 +1,4 @@
-import React, { useCallback, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { useSelector } from "react-redux";
 import {
   Box,
@@ -29,6 +29,7 @@ import StartRound from "./StartRound";
 import UserCard from "./UserCard";
 import WatcherWaiting from "./WatcherWaiting";
 
+import { peerConfiguration } from "~/lib/consts/webrtc";
 import useRound from "~/lib/hooks/useRound";
 import { RootState } from "~/lib/state/store";
 import { colorPalette } from "~/lib/utils/colors/colors";
@@ -39,8 +40,14 @@ interface DisplayProps {
   peers: PeerItem[];
   localAudioRef: React.RefObject<HTMLAudioElement>;
   localVideoRef: React.RefObject<HTMLVideoElement>;
+  onRemove: (userId: string) => void;
 }
-const Display = ({ peers, localVideoRef, localAudioRef }: DisplayProps) => {
+const Display = ({
+  peers,
+  localVideoRef,
+  localAudioRef,
+  onRemove,
+}: DisplayProps) => {
   const cardTextColor = useColorModeValue("gray.800", "whiteAlpha.900");
   const [isMicOn, setIsMicOn] = useState(true);
   const [isVideoOn, setIsVideoOn] = useState(true);
@@ -50,6 +57,8 @@ const Display = ({ peers, localVideoRef, localAudioRef }: DisplayProps) => {
     useState<string>();
 
   const [userToBeRemoved, setUserToBeRemoved] = useState<string>();
+
+  // const [peersFiltered, setPeersFiltered] = useState<PeerItem[]>(peers);
 
   const isOwner = activeRoom?.user?.id === user?.id;
 
@@ -151,12 +160,16 @@ const Display = ({ peers, localVideoRef, localAudioRef }: DisplayProps) => {
 
   const removeTheUser = (userId?: string) => {
     if (activeRoom?.id && userId) {
-      const p = peers.find((p) => p.user.id === userId);
+      onRemove(userId);
+      // const p = peers.find((p) => p.user.id === userId);
+      // if (p) {
+      //   peers.splice(peers.indexOf(p), 1);
+      // }
 
-      socket.emit(SOCKET_EVENTS.CLIENT.REMOVE_USER, {
-        socketIdToRemove: p?.peerID,
-        roomId: activeRoom.id,
-      } as socketEventTypes.RemoveUserPayload);
+      // socket.emit(SOCKET_EVENTS.CLIENT.REMOVE_USER, {
+      //   socketIdToRemove: p?.peerID,
+      //   roomId: activeRoom.id,
+      // } as socketEventTypes.RemoveUserPayload);
     }
 
     setUserToBeRemoved(undefined);

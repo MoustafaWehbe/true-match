@@ -1,4 +1,4 @@
-import { Box, Flex } from "@chakra-ui/react";
+import { Box, Flex, Image } from "@chakra-ui/react";
 
 interface MyVideoProps {
   localVideoRef: React.RefObject<HTMLVideoElement>;
@@ -18,7 +18,7 @@ const MyVideo = ({ localVideoRef }: MyVideoProps) => {
       >
         <Box color={"white"}>You</Box>
       </Flex>
-      <video
+      {/* <video
         muted
         ref={localVideoRef}
         autoPlay
@@ -29,6 +29,14 @@ const MyVideo = ({ localVideoRef }: MyVideoProps) => {
           height: "100%",
           objectFit: "cover",
         }}
+      /> */}
+      <Image
+        src={"/images/my-video.png"}
+        objectFit="cover"
+        w="full"
+        minHeight={"200px"}
+        bgPosition="center"
+        bgSize="cover"
       />
     </>
   );
